@@ -27,4 +27,8 @@ class VolumeController(
     suspend fun change(delta: Int) = withSpeaker { it.changeVolume(delta) }
     suspend fun set(value: Int) = withSpeaker { it.setVolume(value) }
     suspend fun toggleMute() = withSpeaker { it.toggleMute() }
+    suspend fun soundSettings() = withSpeaker { it.getSoundSettings() }
+
+    /** Apply [profile], then return the volume so the widget can redraw. */
+    suspend fun applyProfile(profile: AudioProfile) = withSpeaker { it.applyProfile(profile); it.getVolume() }
 }

@@ -19,5 +19,16 @@
     <string name="mute">Mute</string>
     <string name="volume_up">Volume up</string>
     <string name="volume_down">Volume down</string>
-    <string name="widget_hint">Then long-press your home screen → Widgets → Bose Volume. Tap the number to refresh, the speaker name to open this screen.</string>
+    <string name="widget_hint">Then long-press your home screen → Widgets → Bose Volume. Tap the number to refresh; tap a profile button to switch sound settings.</string>
+    <string name="step5">5. Audio profiles</string>
+    <string name="profiles_hint">Two sets of sound settings, shown as buttons on the widget. Set them here or copy what the speaker has now.</string>
+    <string name="profile_title">Profile %1$d</string>
+    <string name="profile_name_hint">Name on the widget (up to 8 letters)</string>
+    <string name="dialogue_mode">Dialogue Mode</string>
+    <string name="copy_from_speaker">Copy from speaker</string>
+    <string name="apply_now">Apply now</string>
+    <string name="reading">Reading speaker…</string>
+    <string name="applying">Applying…</string>
+    <string name="copied">Copied the speaker\'s current settings into %1$s</string>
+    <string name="applied">Applied %1$s</string>
 </resources>

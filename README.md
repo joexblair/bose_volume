@@ -5,16 +5,28 @@ soundbar (Home Speaker 300/500, Portable Smart Speaker, Smart Soundbar 300/600/7
 Music Amplifier, …) directly over your Wi‑Fi. You don't have to open the Bose app.
 
 ```
-╭────────────────────────────────────────────╮
-│  (−)      Living Room        (+)   (🔊)    │
-│              34                            │
-│          ━━━━━━━━──────────                │
-╰────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────╮
+│  (−)   34   (+)  (🔊)  ( Music ) ( Voice )           │
+│       ━━━━──                                         │
+╰──────────────────────────────────────────────────────╯
 ```
 
 * **−/+** step the volume (default 3, configurable)
 * **speaker icon** toggles mute
-* **number** refreshes, **speaker name** opens settings
+* **number** refreshes
+* **profile buttons** switch between two saved sets of sound settings; the last one applied is
+  highlighted
+
+### Audio profiles
+
+The settings screen has two profiles, laid out like the Audio page of the Bose Music app:
+**Center Channel**, **Bass** and **Treble** steppers (in the speaker's own range and step) and a
+**Dialogue Mode** switch. **Copy from speaker** fills a profile with what the speaker has now;
+**Apply now** sends it. The name (up to 8 letters) is the label on the widget.
+
+Applying a profile only sends values that differ from what the speaker has. A control the
+speaker model doesn't have is skipped. The highlight shows the last profile applied *from this
+app*; if you change the sound in the Bose app afterwards, the highlight won't know.
 
 ## Install
 
@@ -60,6 +72,10 @@ is in deep sleep (Doze), so the very first tap after a long idle can still need 
             "resource": "/audio/volume", "status": 200, "token": "<control token>", "version": 1},
  "body": {"value": 35}}
 ```
+
+Sound settings: `GET /audio/center|bass|treble` returns `{"value", "properties": {"min",
+"max", "step"}}`, and `POST` with `{"value": n}` sets it. `/audio/mode` holds Dialogue Mode; its
+`properties.supportedValues` lists the mode names, and the app picks the one containing "DIALOG".
 
 `GET /audio/volume` returns `{"value", "min", "max", "muted", "properties": {"maxLimit", …}}`.
 `PUT` with `{"value": n}` or `{"muted": true}` changes it. The response comes back with the same

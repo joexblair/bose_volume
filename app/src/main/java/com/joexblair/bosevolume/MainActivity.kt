@@ -25,6 +25,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var volumeText: TextView
     private lateinit var seek: SeekBar
     private lateinit var status: TextView
+    private lateinit var profiles: ProfilesSection
     private var discovery: SpeakerDiscovery? = null
     private val seen = mutableSetOf<String>()
 
@@ -40,6 +41,7 @@ class MainActivity : ComponentActivity() {
         volumeText = view(R.id.volume)
         seek = view(R.id.seek)
         status = view(R.id.status)
+        profiles = ProfilesSection(this, view(R.id.profiles), view(R.id.profiles_status))
 
         signIn.setOnClickListener {
             val auth = Bose.auth(this)
@@ -76,7 +78,10 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         refreshLabels()
         TokenHeartbeatWorker.sync(this)
-        if (Bose.auth(this).isSignedIn && Bose.speaker(this) != null) act { it.get() }
+        if (Bose.auth(this).isSignedIn && Bose.speaker(this) != null) {
+            act { it.get() }
+            profiles.loadFromSpeaker()
+        }
     }
 
     override fun onPause() {
