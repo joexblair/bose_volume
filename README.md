@@ -30,8 +30,11 @@ app*; if you change the sound in the Bose app afterwards, the highlight won't kn
 
 ## Install
 
-Grab the APK from the **Build** GitHub Actions run (artifact `bose-volume-debug-apk`), or build it
-yourself with Android Studio / `./gradlew :app:assembleDebug`. Then:
+Download the latest APK (no GitHub sign-in needed):
+**https://github.com/joexblair/bose_volume/releases/latest/download/bose-volume.apk**
+
+Every push rebuilds it and installs over the previous version. You can also build it yourself
+with Android Studio / `./gradlew :app:assembleDebug`. Then:
 
 1. Open **Bose Volume** and **Sign in** with the Bose account your speaker is set up with.
 2. **Find speakers on Wi‑Fi** and pick yours, or type its IP address.
